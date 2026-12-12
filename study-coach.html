@@ -1,1 +1,194 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadott AI | Study Coach</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d1c;color:#f4f6ff;
+  font-family:Arial,sans-serif;
+  }
+  header{
+   padding:20px 7%;border-bottom:1px solid #29395e;
+    display:flex;justify-content:space-between;align-items:center;
+    }
+    .logo{font-weight:bold;color:#9995ff;font-size:19px}
+    header a{color:#b9c4ff;text-decoration:none}
+    main{max-width:850px;margin:40px auto;padding:20px}
+    .hero{text-align:center;margin-bottom:30px}
+    .hero h1{font-size:38px}
+    .hero h1 span{color:#8985ff}
+    p{color:#aab4d1;line-height:1.6}
+    .panel{
+     background:#111a30;border:1px solid #29395e;
+      border-radius:18px;padding:24px;margin-bottom:20px;
+      }
+      label{display:block;margin:18px 0 8px}
+      input,select,textarea{
+       width:100%;padding:14px;border-radius:10px;
+        border:1px solid #394b70;background:#0a1225;
+         color:white;font-size:15px;
+         }
+         textarea{min-height:110px;resize:vertical}
+         .modes{
+          display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+          }
+          .mode{
+           padding:15px;border:1px solid #394b70;
+            background:#0c152a;color:white;border-radius:12px;
+             cursor:pointer;text-align:left;font-size:14px;
+             }
+             .mode.active{border-color:#9188ff;background:#25234c}
+             .primary{
+              width:100%;padding:16px;border:0;border-radius:12px;
+               background:linear-gradient(100deg,#625cf5,#3489ed);
+                color:white;font-size:16px;font-weight:bold;
+                 cursor:pointer;margin-top:22px;
+                 }
+                 .result{
+                  display:none;margin-top:22px;padding:18px;
+                   border-radius:12px;background:#091326;
+                    border:1px solid #34446c;line-height:1.7;
+                    }
+                    .copy{
+                     padding:12px 16px;border:1px solid #7888ff;
+                      background:#20294b;color:white;border-radius:9px;
+                       margin-top:12px;cursor:pointer;
+                       }
+                       footer{text-align:center;padding:30px;color:#8290b1;font-size:12px}
+                       @media(max-width:550px){
+                        .hero h1{font-size:30px}
+                         .modes{grid-template-columns:1fr}
+                         }
+                         </style>
+                         </head>
+                         <body>
+
+                         <header>
+                          <div class="logo">CADOTT AI LAB</div>
+                           <a href="index.html">← Main Lab</a>
+                           </header>
+
+                           <main>
+                           <section class="hero">
+                            <h1>AI <span>Study Coach</span></h1>
+                             <p>Your personal learning assistant. Understand difficult topics,
+                              practice your skills, and prepare for success.</p>
+                              </section>
+
+                              <section class="panel">
+                               <h2>Let's start learning.</h2>
+
+                                <label for="subject">Choose your subject</label>
+                                 <select id="subject">
+                                   <option>Mathematics</option>
+                                     <option>Science</option>
+                                       <option>English</option>
+                                         <option>History</option>
+                                           <option>Social Studies</option>
+                                             <option>Other</option>
+                                              </select>
+
+                                               <label for="grade">Grade level</label>
+                                                <select id="grade">
+                                                  <option>Middle School</option>
+                                                    <option>9th Grade</option>
+                                                      <option>10th Grade</option>
+                                                        <option>11th Grade</option>
+                                                          <option>12th Grade</option>
+                                                           </select>
+
+                                                            <label>Choose your learning mode</label>
+                                                             <div class="modes">
+                                                               <button class="mode active" data-mode="Explain this topic in simple steps with examples.">🧠 Explain a Topic</button>
+                                                                 <button class="mode" data-mode="Create a practice quiz with answers and explanations.">🎯 Quiz Me</button>
+                                                                   <button class="mode" data-mode="Create an organized study guide with key terms and important ideas.">📚 Study Guide</button>
+                                                                     <button class="mode" data-mode="Help me understand how to solve this problem step by step without simply giving me the answer.">✏️ Homework Help</button>
+                                                                      </div>
+
+                                                                       <label for="topic">What are you learning?</label>
+                                                                        <textarea id="topic" placeholder="Example: The causes of World War I..."></textarea>
+
+                                                                         <button class="primary" onclick="generate()">Generate My Study Prompt ✨</button>
+
+                                                                          <div class="result" id="result">
+                                                                            <h3>Your personalized study prompt</h3>
+                                                                              <p id="output" style="white-space:pre-wrap;color:#e1e7ff"></p>
+                                                                                <button class="copy" onclick="copyPrompt()">Copy Prompt</button>
+                                                                                  <p style="font-size:12px">
+                                                                                     This creates a prompt for an AI tool approved for your class.
+                                                                                       </p>
+                                                                                        </div>
+                                                                                        </section>
+
+                                                                                        <section class="panel">
+                                                                                         <h2>Our mission</h2>
+                                                                                          <p>
+                                                                                            The Cadott AI Study Coach helps students become independent
+                                                                                              learners. AI should support understanding, curiosity,
+                                                                                                and academic growth.
+                                                                                                 </p>
+                                                                                                 </section>
+                                                                                                 </main>
+
+                                                                                                 <footer>
+                                                                                                  CADOTT AI INNOVATION LAB · STUDENT-LED PROJECT
+                                                                                                  </footer>
+
+                                                                                                  <script>
+                                                                                                  let selectedMode =
+                                                                                                  "Explain this topic in simple steps with examples.";
+
+                                                                                                  let finalPrompt = "";
+
+                                                                                                  document.querySelectorAll(".mode").forEach(button=>{
+                                                                                                   button.addEventListener("click",()=>{
+                                                                                                     document.querySelectorAll(".mode").forEach(b=>
+                                                                                                        b.classList.remove("active"));
+                                                                                                          button.classList.add("active");
+                                                                                                            selectedMode=button.dataset.mode;
+                                                                                                             });
+                                                                                                             });
+
+                                                                                                             function generate(){
+                                                                                                              const subject=document.getElementById("subject").value;
+                                                                                                               const grade=document.getElementById("grade").value;
+                                                                                                                const topic=document.getElementById("topic").value.trim();
+
+                                                                                                                 if(!topic){
+                                                                                                                   alert("Please enter a topic first!");
+                                                                                                                     return;
+                                                                                                                      }
+
+                                                                                                                       finalPrompt=
+                                                                                                                        "Act as a supportive educational study coach.\n\n"+
+                                                                                                                         "Subject: "+subject+"\n"+
+                                                                                                                          "Grade level: "+grade+"\n"+
+                                                                                                                           "Topic: "+topic+"\n\n"+
+                                                                                                                            "Task: "+selectedMode+"\n\n"+
+                                                                                                                             "Use age-appropriate language. Explain concepts clearly, "+
+                                                                                                                              "encourage critical thinking, and help me learn rather than "+
+                                                                                                                               "just giving me answers. Finish by checking my understanding.";
+
+                                                                                                                                document.getElementById("output").textContent=finalPrompt;
+                                                                                                                                 document.getElementById("result").style.display="block";
+                                                                                                                                  document.getElementById("result").scrollIntoView({
+                                                                                                                                    behavior:"smooth",block:"nearest"
+                                                                                                                                     });
+                                                                                                                                     }
+
+                                                                                                                                     async function copyPrompt(){
+                                                                                                                                      try{
+                                                                                                                                        await navigator.clipboard.writeText(finalPrompt);
+                                                                                                                                          alert("Study prompt copied!");
+                                                                                                                                           }catch(e){
+                                                                                                                                             alert("Please select and copy the prompt manually.");
+                                                                                                                                              }
+                                                                                                                                              }
+                                                                                                                                              </script>
+                                                                                                                                              </body>
+                                                                                                                                              </html>
+                                                                                                                                              
